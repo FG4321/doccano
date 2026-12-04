@@ -1,4 +1,4 @@
-ARG NODE_VERSION="18.20-bullseye-slim"
+ARG NODE_VERSION="18.20-bookworm-slim"
 FROM node:${NODE_VERSION} AS frontend-builder
 
 COPY frontend/ /app/
@@ -27,4 +27,4 @@ RUN chown -R doccano:doccano /var/cache/nginx \
 
 EXPOSE 8080
 
-USER doccano:doccano
+USER 61000:61000
