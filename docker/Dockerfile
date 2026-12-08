@@ -1,5 +1,5 @@
-ARG PYTHON_VERSION="3.10.19-slim-trixie"
-ARG NODE_VERSION="18.20-bookworm-slim"
+ARG PYTHON_VERSION="3.12-slim-trixie"
+ARG NODE_VERSION="24-bookworm-slim"
 FROM node:${NODE_VERSION} AS frontend-builder
 
 COPY frontend/ /frontend/
@@ -9,7 +9,7 @@ ENV PUBLIC_PATH="/static/_nuxt/"
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git python3 make g++ ca-certificates \
  && git config --global url."https://github.com/".insteadOf git://github.com/ \
- && yarn install --network-timeout 1000000 \
+ && yarn install --frozen-lockfile --network-timeout 1000000 \
  && yarn build \
  && apt-get clean \
  && rm -rf /var/lib/apt/lists/*
@@ -48,7 +48,7 @@ RUN groupadd -g 1000 doccano \
 RUN mkdir /data \
  && chown doccano:doccano /data
 
-COPY --from=backend-builder /usr/local/lib/python3.10/site-packages /usr/local/lib/python3.10/site-packages
+COPY --from=backend-builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
 COPY --from=backend-builder /usr/local/bin/celery /usr/local/bin/celery
 COPY --from=backend-builder /usr/local/bin/gunicorn /usr/local/bin/gunicorn
 

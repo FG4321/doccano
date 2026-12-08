@@ -22,19 +22,19 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18.x'
+          node-version: '24'
       - name: Build with Node.js
         run: |
-          yarn install
+          yarn install --frozen-lockfile
           yarn build
           cp -r dist ../backend/client/
         working-directory: ./frontend
         env:
           PUBLIC_PATH: '/static/_nuxt/'
-      - name: Setup Python 3.10
+      - name: Setup Python 3.12
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.12'
       - uses: astral-sh/setup-uv@v10.3.0
         with:
           version: '0.13.7'
